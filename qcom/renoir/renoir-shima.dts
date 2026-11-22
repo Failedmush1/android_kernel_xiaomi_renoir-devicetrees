@@ -5,6 +5,7 @@
 #include "shima-subsystem-pas.dtsi"
 #include "shima-ipa.dtsi"
 #include "shima-geni.dtsi"
+#include "shima-camera.dtsi"
 
 &intc {
 	qcom,software-replay-suspended-edge;

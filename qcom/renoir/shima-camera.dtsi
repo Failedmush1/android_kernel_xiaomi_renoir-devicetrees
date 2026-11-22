@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&cam_cci0 {
+	pctrl-idx-mapping = <0 1>;
+	pctrl-map-names = "m0", "m1";
+	pinctrl-names = "m0_active", "m0_suspend", "m1_active", "m1_suspend";
+	pinctrl-0 = <&cci0_active>;
+	pinctrl-1 = <&cci0_suspend>;
+	pinctrl-2 = <&cci1_active>;
+	pinctrl-3 = <&cci1_suspend>;
+};
+
+&cam_cci1 {
+	pctrl-idx-mapping = <0 1>;
+	pctrl-map-names = "m0", "m1";
+	pinctrl-names = "m0_active", "m0_suspend", "m1_active", "m1_suspend";
+	pinctrl-0 = <&cci2_active>;
+	pinctrl-1 = <&cci2_suspend>;
+	pinctrl-2 = <&cci3_active>;
+	pinctrl-3 = <&cci3_suspend>;
+};
