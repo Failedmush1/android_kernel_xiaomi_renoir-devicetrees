@@ -6,6 +6,7 @@
 #include "shima-ipa.dtsi"
 #include "shima-geni.dtsi"
 #include "shima-camera.dtsi"
+#include "renoir-thermal-aliases.dtsi"
 
 &intc {
 	qcom,software-replay-suspended-edge;

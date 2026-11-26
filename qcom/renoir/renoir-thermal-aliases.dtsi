@@ -1,0 +1,213 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Independent OF endpoints retain shared-sensor polling through public APIs. */
+&{/} {
+	renoir-thermal-aliases {
+		renoir_tsens1_8_polled: mdmss-0-usr-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 8>;
+		};
+		renoir_tsens1_9_polled: mdmss-1-usr-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 9>;
+		};
+		renoir_tsens1_10_polled: mdmss-2-usr-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 10>;
+		};
+		renoir_tsens1_11_polled: mdmss-3-usr-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 11>;
+		};
+		renoir_tsens0_1_polled: cpu-0-0-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 1>;
+		};
+		renoir_tsens0_2_polled: cpu-0-1-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 2>;
+		};
+		renoir_tsens0_3_polled: cpu-0-2-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 3>;
+		};
+		renoir_tsens0_4_polled: cpu-0-3-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 4>;
+		};
+		renoir_tsens0_7_polled: cpu-1-0-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 7>;
+		};
+		renoir_tsens0_8_polled: cpu-1-1-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 8>;
+		};
+		renoir_tsens0_9_polled: cpu-1-2-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 9>;
+		};
+		renoir_tsens0_10_polled: cpu-1-3-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 10>;
+		};
+		renoir_tsens0_11_polled: cpu-1-4-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 11>;
+		};
+		renoir_tsens0_12_polled: cpu-1-5-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 12>;
+		};
+		renoir_tsens0_13_polled: cpu-1-6-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 13>;
+		};
+		renoir_tsens0_14_polled: cpu-1-7-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens0 14>;
+		};
+		renoir_tsens1_1_polled: gpuss-0-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 1>;
+		};
+		renoir_tsens1_2_polled: gpuss-1-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 2>;
+		};
+		renoir_tsens1_3_polled: nspss-0-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 3>;
+		};
+		renoir_tsens1_4_polled: nspss-1-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 4>;
+		};
+		renoir_tsens1_5_polled: nspss-2-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&tsens1 5>;
+		};
+		renoir_qmi_sensor_0_polled: modem-lte-pa1-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&qmi_sensor 0>;
+		};
+		renoir_qmi_sensor_1_polled: modem-lte-pa2-step-sensor {
+			#thermal-sensor-cells = <0>;
+			xiaomi,thermal-source = <&qmi_sensor 1>;
+		};
+	};
+};
+
+&thermal_zones {
+	mdmss-0-usr {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens1_8_polled>;
+	};
+	mdmss-1-usr {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens1_9_polled>;
+	};
+	mdmss-2-usr {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens1_10_polled>;
+	};
+	mdmss-3-usr {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens1_11_polled>;
+	};
+	cpu-0-0-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_1_polled>;
+	};
+	cpu-0-1-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_2_polled>;
+	};
+	cpu-0-2-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_3_polled>;
+	};
+	cpu-0-3-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_4_polled>;
+	};
+	cpu-1-0-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_7_polled>;
+	};
+	cpu-1-1-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_8_polled>;
+	};
+	cpu-1-2-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_9_polled>;
+	};
+	cpu-1-3-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_10_polled>;
+	};
+	cpu-1-4-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_11_polled>;
+	};
+	cpu-1-5-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_12_polled>;
+	};
+	cpu-1-6-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_13_polled>;
+	};
+	cpu-1-7-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens0_14_polled>;
+	};
+	gpuss-0-step {
+		polling-delay = <250>;
+		thermal-sensors = <&renoir_tsens1_1_polled>;
+	};
+	gpuss-1-step {
+		thermal-sensors = <&renoir_tsens1_2_polled>;
+	};
+	nspss-0-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens1_3_polled>;
+	};
+	nspss-1-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens1_4_polled>;
+	};
+	nspss-2-step {
+		polling-delay = <250>;
+		polling-delay-passive = <250>;
+		thermal-sensors = <&renoir_tsens1_5_polled>;
+	};
+	modem-lte-pa1-step {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&renoir_qmi_sensor_0_polled>;
+	};
+	modem-lte-pa2-step {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&renoir_qmi_sensor_1_polled>;
+	};
+};
