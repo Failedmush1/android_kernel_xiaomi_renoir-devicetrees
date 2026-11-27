@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "platform/renoir-sm7350-overlay.dts"
+
+&thermal_message {
+	compatible = "xiaomi,renoir-thermal-message";
+	qcom,thermal-class-supplier = <&pm8350_tz>;
+};
