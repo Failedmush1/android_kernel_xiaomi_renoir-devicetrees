@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&{/soc/qcom,lpass@3700000} {
+	compatible = "xiaomi,renoir-adsp-pas";
+	qcom,glink-edge = <&glink_adsp>;
+};
