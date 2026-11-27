@@ -1,0 +1,221 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+&qupv3_0 {
+	compatible = "qcom,geni-se-qup";
+	clock-names = "m-ahb", "s-ahb";
+	clocks = <&gcc GCC_QUPV3_WRAP_0_M_AHB_CLK>,
+		 <&gcc GCC_QUPV3_WRAP_0_S_AHB_CLK>;
+};
+
+&gpi_dma0 {
+	compatible = "qcom,shima-gpi-dma";
+};
+
+&qupv3_1 {
+	compatible = "qcom,geni-se-qup";
+	clock-names = "m-ahb", "s-ahb";
+	clocks = <&gcc GCC_QUPV3_WRAP_1_M_AHB_CLK>,
+		 <&gcc GCC_QUPV3_WRAP_1_S_AHB_CLK>;
+};
+
+&gpi_dma1 {
+	compatible = "qcom,shima-gpi-dma";
+};
+
+&qupv3_se0_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se0_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se1_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se1_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se2_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se2_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se3_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se3_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se4_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se4_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se5_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se5_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se6_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se6_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se7_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se7_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+		<&aggre1_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se8_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se8_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se9_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se9_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se10_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se10_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se11_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se11_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se12_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se12_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+
+
+&qupv3_se14_spi {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se14_i2c {
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
