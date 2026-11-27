@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&qupv3_se10_spi {
+	xiaomi_k9_touch@0 {
+		panel-id-gpios = <&tlmm 17 0>;
+	};
+};

@@ -5,3 +5,5 @@
 	compatible = "xiaomi,renoir-thermal-message";
 	qcom,thermal-class-supplier = <&pm8350_tz>;
 };
+
+#include "renoir-touch.dtsi"
