@@ -2,4 +2,5 @@
 &{/soc/qcom,lpass@3700000} {
 	compatible = "xiaomi,renoir-adsp-pas";
 	qcom,glink-edge = <&glink_adsp>;
+	qcom,scm-pas = <&{/soc/pil_scm_pas}>;
 };
