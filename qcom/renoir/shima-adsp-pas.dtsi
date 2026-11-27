@@ -4,3 +4,11 @@
 	qcom,glink-edge = <&glink_adsp>;
 	qcom,scm-pas = <&{/soc/pil_scm_pas}>;
 };
+
+&audio_apr {
+	qcom,adsp = <&{/soc/qcom,lpass@3700000}>;
+};
+
+&adsp_loader {
+	qcom,adsp = <&{/soc/qcom,lpass@3700000}>;
+};
