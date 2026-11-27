@@ -7,3 +7,8 @@
 };
 
 #include "renoir-touch.dtsi"
+
+&dsi_k9_36_02_0a_dsc_cmd {
+	qcom,mdss-pan-physical-width-dimension = <71>;
+	qcom,mdss-pan-physical-height-dimension = <153>;
+};
