@@ -19,3 +19,8 @@
 #include "shima-recovery-usb.dtsi"
 
 #include "shima-qseecom.dtsi"
+
+/* Modern CNSS auxiliary providers discover the enabled WLAN consumer here. */
+&wlan {
+	qcom,wlan;
+};
