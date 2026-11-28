@@ -24,3 +24,5 @@
 &wlan {
 	qcom,wlan;
 };
+
+#include "shima-recovery-pcie.dtsi"
