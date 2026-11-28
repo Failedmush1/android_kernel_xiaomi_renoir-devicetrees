@@ -2,9 +2,4 @@
 /dts-v1/;
 /plugin/;
 
-/* The Renoir bootloader publishes the HLOS minidump table through SMEM. */
-&{/soc} {
-	minidump {
-		compatible = "xiaomi,renoir-minidump", "qcom,minidump";
-	};
-};
+/include/ "renoir/rawdump.dtsi"

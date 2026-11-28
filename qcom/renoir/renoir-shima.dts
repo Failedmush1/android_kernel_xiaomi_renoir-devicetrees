@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "platform/shima.dts"
+#include "rawdump.dtsi"
 #include "shima-adsp-pas.dtsi"
 #include "shima-geni.dtsi"
