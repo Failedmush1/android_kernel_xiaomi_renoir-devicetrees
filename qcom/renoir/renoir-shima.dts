@@ -3,3 +3,17 @@
 #include "rawdump.dtsi"
 #include "shima-adsp-pas.dtsi"
 #include "shima-geni.dtsi"
+
+&ufshc_mem {
+	compatible = "qcom,shima-ufshc", "qcom,ufshc";
+	qcom,hwkm = <&qcom_hwkm>;
+};
+
+&soc {
+	iommu-dma {
+		compatible = "qcom,iommu-dma";
+		memory-region = <&{/reserved-memory/linux,cma}>;
+	};
+};
+
+#include "shima-recovery-usb.dtsi"
