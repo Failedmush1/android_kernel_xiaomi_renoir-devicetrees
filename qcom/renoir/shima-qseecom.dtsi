@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&qcom_qseecom {
+	qseecom_ta_mem = <&qseecom_ta_mem>;
+	qseecom_mem = <&qseecom_mem>;
+	user_contig_mem = <&user_contig_mem>;
+};

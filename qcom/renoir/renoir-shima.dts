@@ -17,3 +17,5 @@
 };
 
 #include "shima-recovery-usb.dtsi"
+
+#include "shima-qseecom.dtsi"
