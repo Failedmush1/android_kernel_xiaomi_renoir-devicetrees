@@ -16,6 +16,15 @@
 	};
 };
 
+/* KGSL 5.15 requires the Shima ZAP region on the GPU device node. */
+&msm_gpu {
+	compatible = "qcom,kgsl-3d0", "qcom,adreno-gpu-a660-shima",
+		     "qcom,adreno-gpu-a642";
+	zap-shader {
+		memory-region = <&pil_gpu_micro_code_mem>;
+	};
+};
+
 #include "shima-recovery-usb.dtsi"
 
 #include "shima-qseecom.dtsi"
