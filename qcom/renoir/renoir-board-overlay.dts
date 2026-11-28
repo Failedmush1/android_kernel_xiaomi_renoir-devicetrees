@@ -8,6 +8,12 @@
 
 #include "renoir-touch.dtsi"
 
+/* The three K9 camera flash consumers all select channel zero. */
+&pm8350c_flashlight {
+	label = "torch";
+	qcom,id = <0>;
+};
+
 &dsi_k9_36_02_0a_dsc_cmd {
 	qcom,mdss-pan-physical-width-dimension = <71>;
 	qcom,mdss-pan-physical-height-dimension = <153>;
