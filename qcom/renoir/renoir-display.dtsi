@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <dt-bindings/clock/qcom,gcc-shima.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+&mdss_mdp {
+	qcom,sde-sspp-dma-blocks {
+		dgm@0 {
+			cell-index = <0>;
+		};
+		dgm@1 {
+			cell-index = <1>;
+		};
+	};
+};
+
+/* The 5.15 5nm PLL provider exposes byte/pixel outputs, not the old mux tree. */
+&sde_dsi {
+	clocks = <&mdss_dsi_phy0 0>, <&mdss_dsi_phy0 1>,
+		 <&mdss_dsi_phy1 2>, <&mdss_dsi_phy1 3>,
+		 <&dispcc DISP_CC_MDSS_MDP_CLK>;
+	clock-names = "pll_byte_clk0", "pll_dsi_clk0",
+		      "pll_byte_clk1", "pll_dsi_clk1", "mdp_core_clk";
+};
+
+&sde_dsi1 {
+	clocks = <&mdss_dsi_phy0 0>, <&mdss_dsi_phy0 1>,
+		 <&mdss_dsi_phy1 2>, <&mdss_dsi_phy1 3>,
+		 <&dispcc DISP_CC_MDSS_MDP_CLK>;
+	clock-names = "pll_byte_clk0", "pll_dsi_clk0",
+		      "pll_byte_clk1", "pll_dsi_clk1", "mdp_core_clk";
+};
+
+&sde_dp {
+	clocks = <&dispcc DISP_CC_MDSS_DP_AUX_CLK>,
+		 <&rpmhcc RPMH_CXO_CLK>,
+		 <&rpmhcc RPMH_CXO_CLK>,
+		 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>,
+		 <&dispcc DISP_CC_MDSS_DP_LINK_CLK>,
+		 <&dispcc DISP_CC_MDSS_DP_LINK_CLK_SRC>,
+		 <&dispcc DISP_CC_MDSS_DP_LINK_INTF_CLK>,
+		 <&sde_dp 0>,
+		 <&dispcc DISP_CC_MDSS_DP_PIXEL_CLK_SRC>,
+		 <&sde_dp 1>,
+		 <&dispcc DISP_CC_MDSS_DP_PIXEL1_CLK_SRC>,
+		 <&dispcc DISP_CC_MDSS_DP_PIXEL_CLK>,
+		 <&dispcc DISP_CC_MDSS_DP_PIXEL1_CLK>;
+	clock-names = "core_aux_clk", "rpmh_cxo_clk", "core_usb_ref_clk_src",
+		      "core_usb_pipe_clk", "link_clk", "link_clk_src", "link_iface_clk",
+		      "link_parent", "pixel_clk_rcg", "pixel_parent", "pixel1_clk_rcg",
+		      "strm0_pixel_clk", "strm1_pixel_clk";
+};
+
+&dsi_k9_36_02_0a_dsc_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
+};
+
+&dsi_k9_36_02_0a_p1_dsc_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
+};
+
+&dsi_k9_36_02_0a_p2_dsc_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
+};
+
+&dsi_k9_36_02_0a_mp_dsc_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
+};
+
+&dsi_k9_42_02_0b_mp_dsc_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
+};

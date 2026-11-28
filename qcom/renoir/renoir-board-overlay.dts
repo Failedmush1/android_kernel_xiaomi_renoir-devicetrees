@@ -7,6 +7,7 @@
 };
 
 #include "renoir-touch.dtsi"
+#include "renoir-display.dtsi"
 
 /* The three K9 camera flash consumers all select channel zero. */
 &pm8350c_flashlight {
