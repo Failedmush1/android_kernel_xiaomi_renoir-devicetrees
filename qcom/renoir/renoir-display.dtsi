@@ -3,6 +3,9 @@
 #include <dt-bindings/clock/qcom,rpmh.h>
 
 &mdss_mdp {
+	/* 5.15 consumes the hardware revision without the 5.4 conversion. */
+	qcom,sde-ubwc-version = <0x40000000>;
+
 	qcom,sde-sspp-dma-blocks {
 		dgm@0 {
 			cell-index = <0>;
