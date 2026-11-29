@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&pil_modem {
+	compatible = "xiaomi,renoir-modem-pas";
+	qcom,glink-edge = <&glink_modem>;
+	qcom,scm-pas = <&{/soc/pil_scm_pas}>;
+};
+
+&{/soc/qcom,turing@a300000} {
+	compatible = "xiaomi,renoir-cdsp-pas";
+	qcom,glink-edge = <&glink_cdsp>;
+	qcom,scm-pas = <&{/soc/pil_scm_pas}>;
+};
+
+&{/soc/qcom,msm-cdsp-loader} {
+	compatible = "xiaomi,renoir-cdsp-loader";
+	qcom,rproc = <&{/soc/qcom,turing@a300000}>;
+};
+
+&soc {
+	renoir_modem_loader {
+		compatible = "xiaomi,renoir-modem-loader";
+		qcom,rproc = <&pil_modem>;
+	};
+};
