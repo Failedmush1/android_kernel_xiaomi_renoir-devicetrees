@@ -3,6 +3,7 @@
 #include "rawdump.dtsi"
 #include "shima-adsp-pas.dtsi"
 #include "shima-subsystem-pas.dtsi"
+#include "shima-ipa.dtsi"
 #include "shima-geni.dtsi"
 
 &intc {

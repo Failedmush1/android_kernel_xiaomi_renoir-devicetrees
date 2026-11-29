@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&ipa_hw {
+	firmware-names = "ipa_fws";
+	pas-ids = <15>;
+	memory-regions = <&pil_ipa_gsi_mem>;
+	qcom,max_num_smmu_cb = <4>;
+};
