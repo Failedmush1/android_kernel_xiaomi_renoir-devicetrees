@@ -4,6 +4,10 @@
 #include "shima-adsp-pas.dtsi"
 #include "shima-geni.dtsi"
 
+&intc {
+	qcom,software-replay-suspended-edge;
+};
+
 &ufshc_mem {
 	compatible = "qcom,shima-ufshc", "qcom,ufshc";
 	qcom,hwkm = <&qcom_hwkm>;
