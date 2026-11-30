@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&qupv3_se1_i2c {
+	renoir_tfa_left: tfa98xx_1@34 {
+		#sound-dai-cells = <0>;
+	};
+	renoir_tfa_right: tfa98xx_2@35 {
+		#sound-dai-cells = <0>;
+	};
+};
+
+&shima_snd {
+	asoc-codec = <&stub_codec>, <&bolero>, <&wcd938x_codec>,
+		     <&swr_haptics>, <&wsa883x_0221>, <&wsa883x_0222>,
+		     <&ext_disp_audio_codec>, <&renoir_tfa_left>, <&renoir_tfa_right>;
+	asoc-codec-names = "msm-stub-codec.1", "bolero_codec", "wcd938x_codec",
+			   "swr-haptics", "wsa-codec1", "wsa-codec2",
+			   "msm-ext-disp-audio-codec-rx",
+			   "tfa98xx.1-0034", "tfa98xx.1-0035";
+};
+
+&soc {
+	renoir_slim_bam: dma-controller@3a84000 {
+		compatible = "qcom,bam-v1.7.0";
+		reg = <0x3a84000 0x22000>;
+		interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;
+		#dma-cells = <1>;
+		qcom,controlled-remotely;
+		qcom,ee = <1>;
+		/* Remote LPASS owns power; probe must not read its BAM registers. */
+		qcom,num-ees = <2>;
+		num-channels = <31>;
+		iommus = <&apps_smmu 0x2026 0>;
+	};
+};
+
+&btfmslim_codec {
+	status = "disabled";
+};
+
+&slim_aud {
+	compatible = "qcom,slim-ngd-v2.1.0";
+	reg = <0x3ac0000 0x2c000>;
+	reg-names = "ctrl";
+	interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>;
+	interrupt-names = "slimbus_irq";
+	dmas = <&renoir_slim_bam 3>, <&renoir_slim_bam 4>;
+	dma-names = "rx", "tx";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	ngd@1 {
+		reg = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+
+		btfm@1,0 {
+			compatible = "slim217,221";
+			reg = <1 0>;
+		};
+	};
+};
