@@ -30,3 +30,17 @@
 	reg-names = "icp_qgic", "icp_sierra", "icp_csr";
 	interrupt-names = "icp";
 };
+
+&msm_cvp {
+	qcom,firmware-loader = <&{/soc/qcom,evass@abb0000}>;
+
+	cvp_cnoc {
+		interconnect-names = "cvp-cnoc";
+		interconnects = <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_VENUS_CFG>;
+	};
+
+	cvp_bus_ddr {
+		interconnect-names = "cvp-ddr";
+		interconnects = <&mmss_noc MASTER_VIDEO_PROC &mc_virt SLAVE_EBI1>;
+	};
+};
