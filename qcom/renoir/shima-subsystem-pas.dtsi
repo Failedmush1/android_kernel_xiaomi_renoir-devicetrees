@@ -22,3 +22,13 @@
 		qcom,rproc = <&pil_modem>;
 	};
 };
+
+&{/soc/qcom,venus@aab0000} {
+	compatible = "qcom,shima-venus-pas";
+	firmware-name = "vpu20_2v.mdt";
+	qcom,scm-pas = <&{/soc/pil_scm_pas}>;
+};
+
+&msm_vidc {
+	qcom,rproc = <&{/soc/qcom,venus@aab0000}>;
+};
