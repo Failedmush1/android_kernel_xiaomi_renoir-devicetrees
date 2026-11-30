@@ -18,3 +18,15 @@
 	pinctrl-2 = <&cci3_active>;
 	pinctrl-3 = <&cci3_suspend>;
 };
+
+&{/soc/qcom,cam-icp} {
+	/delete-property/ num-a5;
+	num-icp = <1>;
+};
+
+&cam_a5 {
+	compatible = "qcom,cam-icp_v1";
+	icp-version = <0x0100>;
+	reg-names = "icp_qgic", "icp_sierra", "icp_csr";
+	interrupt-names = "icp";
+};
