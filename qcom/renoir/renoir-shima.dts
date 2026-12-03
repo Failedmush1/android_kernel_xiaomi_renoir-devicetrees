@@ -40,6 +40,7 @@
 /* Modern CNSS auxiliary providers discover the enabled WLAN consumer here. */
 &wlan {
 	qcom,wlan;
+	use-pm-domain;
 };
 
 #include "shima-recovery-pcie.dtsi"
