@@ -12,9 +12,10 @@
 };
 
 &qupv3_se15_4uart {
-	interconnect-names = "qup-core", "qup-config";
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
 	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
-		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>;
+		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
+		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
 };
 
 &qupv3_1 {
