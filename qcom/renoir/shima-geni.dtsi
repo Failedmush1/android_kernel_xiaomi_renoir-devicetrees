@@ -12,10 +12,30 @@
 };
 
 &qupv3_se15_4uart {
+	pinctrl-2 = <&renoir_bt_uart_sleep_cts>, <&renoir_bt_uart_sleep_rx>,
+		<&qupv3_se15_rts>, <&qupv3_se15_tx>;
 	interconnect-names = "qup-core", "qup-config", "qup-memory";
 	interconnects = <&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
 		<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_0>,
 		<&aggre2_noc MASTER_QUP_0 &mc_virt SLAVE_EBI1>;
+};
+
+&qupv3_se15_4uart_pins {
+	renoir_bt_uart_sleep_cts: bt-uart-sleep-cts {
+		pins = "gpio68";
+		function = "qup15";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* TLMM masks the RX wake IRQ while the pin is muxed to QUP. */
+	renoir_bt_uart_sleep_rx: bt-uart-sleep-rx {
+		pins = "gpio71";
+		function = "gpio";
+		input-enable;
+		drive-strength = <2>;
+		bias-disable;
+	};
 };
 
 &qupv3_1 {
