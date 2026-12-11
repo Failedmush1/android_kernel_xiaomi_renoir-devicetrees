@@ -99,6 +99,7 @@
 	qcom,vdd-io-current-level = <0 30000>;
 
 	cd-gpios = <&tlmm 92 GPIO_ACTIVE_HIGH>;
+	broken-cd;
 };
 
 &ufsphy_mem {
